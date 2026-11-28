@@ -1,0 +1,304 @@
+{
+  "info": {
+    "_postman_id": "ab978748-707d-4a6a-b049-5f4060a4ad2b",
+    "name": "BookingProject",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59274793",
+    "_collection_link": "https://go.postman.co/collection/59274793-ab978748-707d-4a6a-b049-5f4060a4ad2b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "BookingID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "//statuscode assertion \npm.test(\"Status-code si 200 \",function(){\n    pm.expect(pm.response.code).to.equal (200);\n    });\n\n    //Time response \n    pm.test(\"Verify the response time exect or not\",function(){\n    pm.expect(pm.response.responseTime).to.be.below(2000);\n    });\n\n    //verify response size in bytes\n    pm.test(\"verify the response size in bytes\",function(){\n        pm.expect(pm.response.responseSize).to.be.below(20000);\n    });\n    //Assertion for JSON data \n    pm.test(\"Verify the JSON data given or not\",function(){\n        pm.response.to.have.jsonBody();\n    });\n    //Assertion for the number of items in the response array \n    pm.test(\"Verify the response is an array\",function(){\n        pm.expect(pm.response.json()).to.be.an('array');\n        });\n        //Assertion for the bookingid in the response array \n        pm.test(\"Verify the bookingid 14 exists in the response array\",function(){\n            var responseBody = pm.response.json();\n            var exist = responseBody.some(item => item.bookingid === 14);\n            pm.expect(exist).to.be.true;\n        });\n\n        // schema validation \nvar schema ={\n     \"items\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"bookingid\": {\n        \"type\": \"number\"\n      }\n    },\n    \"required\": [\n      \"bookingid\"\n    ]\n  }\n}\npm.test(\"schema validation\",function(){\n    pm.response.to.have.jsonSchema(schema);\n});\n             "
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{booking_url}}/booking",
+          "host": [
+            "{{booking_url}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateBooking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var response =pm.response.json();\npm.environment.set(\"bookingID\",response.bookingid);\n\n//statuscode assertion \npm.test(\"Status-code si 200 \",function(){\n    pm.expect(pm.response.code).to.be.oneOf ([201,202]);\n    });\n\n    //checking status code \n    pm.test(\"Status name has string\",function(){\n        pm.response.to.have.status('Created');\n    });\n\n\n    //Time response \n    pm.test(\"Verify the response time exect or not\",function(){\n    pm.expect(pm.response.responseTime).to.be.below(2000);\n    });\n\n    //verify response size in bytes\n    pm.test(\"verify the response size in bytes\",function(){\n        pm.expect(pm.response.responseSize).to.be.below(1000);\n    });\n\n    //1st name varification from envireonment\n    const responseBody = pm.response.json();// call 1 time to parse the response body\n    pm.test(\"Verify the first name\",function(){\n        pm.expect(pm.environment.get(\"FName\")).to.eql(responseBody.booking.firstname);\n    });\n    //last name verification test case\n    pm.test(\"Verify the last name\",function(){\n        pm.expect(pm.environment.get(\"LName\")).to.eql(responseBody.booking.lastname);\n    });\n\n    //total price verification test case\n    pm.test(\"Verify the total price same or not\",function(){\n        pm.expect(pm.environment.get(\"Price\")).to.eql(responseBody.booking.totalprice.toString());\n    });\n    //checkin date verification\n    pm.test(\"verify the checkin date proper or not\",function(){\n        pm.expect(pm.environment.get(\"CheckIn\")).to.eql(responseBody.booking.bookingdates.checkin);\n    });\n    //checkout date verificATION \n    pm.test(\"Verify the checkout date same or not\",function(){\n        pm.expect(pm.environment.get(\"Cout\")).to.eql(responseBody.booking.bookingdates.checkout);\n    });\n    //additionalneeds assertion\n    pm.test(\"verify for additional needs\",function(){\n        pm.expect(pm.environment.get(\"additionalneeds\")).to.eql(responseBody.booking.additionalneeds);\n    });\n    //json FORMET data assertion\n    pm.test(\"verify the given data JSON formet or not\",function(){\n        pm.response.to.have.jsonBody();\n    });\n\n   "
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "//$randomLastName\nvar firstname = pm.variables.replaceIn(\"{{$randomFirstName}}\")\npm.environment.set(\"FName\", firstname);\n\n//$randomLastName\nvar LastName = pm.variables.replaceIn(\"{{$randomLastName}}\")\npm.environment.set(\"LName\", LastName);\n\n//$randomPrice\nvar price = pm.variables.replaceIn(\"{{$randomPrice}}\")\npm.environment.set(\"Price\", price);\n\n//$randomBoolian\nvar bool = pm.variables.replaceIn(\"{{$randomBoolean}}\")\npm.environment.set(\"Bool\", bool);\n\n//check-in \nvar checkinD = require('moment');\nvar checkin = checkinD().format('YYYY-MM-DD');\npm.environment.set('CheckIn',checkin);\n//check-out\nvar checkout = require('moment');\nvar OutCheck = checkout().add(5,'days').format('YYYY-MM-DD');\npm.environment.set(\"CoutDate\",OutCheck);\n//Meal \nvar meal =pm.variables.replaceIn('{{$randomFullName}}');\npm.environment.set('additionalneeds',meal);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"{{FName}}\",\r\n    \"lastname\" : \"{{LName}}\",\r\n    \"totalprice\" : {{Price}},\r\n    \"depositpaid\" : {{Bool}},\r\n    \"bookingdates\" : {\r\n        \"checkin\" : \"{{CheckIn}}\",\r\n        \"checkout\" : \"{{Cout}}\"\r\n    },\r\n    \"additionalneeds\" : \"{{additionalneeds}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{booking_url}}/booking",
+          "host": [
+            "{{booking_url}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetBookingID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "//statuscode assertion \npm.test(\"Status-code si 200 \",function(){\n    pm.expect(pm.response.code).to.equal (200);\n    });\n\n    //Time response \n    pm.test(\"Verify the response time exect or not\",function(){\n    pm.expect(pm.response.responseTime).to.be.below(2000);\n    });\n\n    //verify response size in bytes\n    pm.test(\"verify the response size in bytes\",function(){\n        pm.expect(pm.response.responseSize).to.be.below(1000);\n    });\n\n    //1st name varification from envireonment\n    const responseBody = pm.response.json();// call 1 time to parse the response body\n    pm.test(\"Verify the first name\",function(){\n        pm.expect(pm.environment.get(\"FName\")).to.eql(responseBody.firstname);\n    });\n    //last name verification test case\n    pm.test(\"Verify the last name\",function(){\n        pm.expect(pm.environment.get(\"LName\")).to.eql(responseBody.lastname);\n    });\n\n    //total price verification test case\n    pm.test(\"Verify the total price same or not\",function(){\n        pm.expect(pm.environment.get(\"TotalPrice\")).to.eql(responseBody.totalprice.toString());\n    });\n    //checkin date verification\n    pm.test(\"verify the checkin date proper or not\",function(){\n        pm.expect(pm.environment.get(\"CheckIn\")).to.eql(responseBody.bookingdates.checkin);\n    });\n    //checkout date verificATION \n    pm.test(\"Verify the checkout date same or not\",function(){\n        pm.expect(pm.environment.get(\"Cout\")).to.eql(responseBody.bookingdates.checkout);\n    });\n    //additionalneeds assertion\n    pm.test(\"verify for additional needs\",function(){\n        pm.expect(pm.environment.get(\"additionalneeds\")).to.eql(responseBody.additionalneeds);\n    });\n    //json FORMET data assertion\n    pm.test(\"verify the given data JSON formet or not\",function(){\n        pm.response.to.have.jsonBody();\n    });\n\n     // json schima validation\n\n  const schema = {\n    \"type\": \"object\",\n    \"properties\": {\n        \"firstname\": {\n            \"type\": \"string\"\n        },\n        \"lastname\": {\n            \"type\": \"string\"\n        },\n        \"totalprice\": {\n            \"type\": \"number\"\n        },\n        \"depositpaid\": {\n            \"type\": \"boolean\"\n        },\n        \"bookingdates\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"checkin\": {\n                    \"type\": \"string\"\n                },\n                \"checkout\": {\n                    \"type\": \"string\"\n                }\n            },\n            \"required\": [\"checkin\", \"checkout\"]\n        },\n        \"additionalneeds\": {\n            \"type\": \"string\"\n        }\n    },\n    \"required\": [\n        \"firstname\",\n        \"lastname\",\n        \"totalprice\",\n        \"depositpaid\",\n        \"bookingdates\",\n        \"additionalneeds\"\n    ]\n};\n\npm.test(\"Schema Validation\", function () {\n    pm.response.to.have.jsonSchema(schema);\n});\n//assertion for value type \nconst JsonData = pm.response.json();\npm.test(\" Test data type\",function(){\n    pm.expect(JsonData).to.be.an('object')\n    pm.expect(JsonData.firstname).to.be.a('string');\n    pm.expect(JsonData.lastname).to.be.a('string');\n    pm.expect(JsonData.totalprice).to.be.a('number');\n    pm.expect(JsonData.depositpaid).to.be.a('boolean');\n    pm.expect(JsonData.bookingdates.checkin).to.be.a('string');\n});\n\n\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking/{{bookingID}}",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "{{bookingID}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateToken",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var responseBody = pm.response.json();\npm.environment.set(\"TokenID\", responseBody.token);\n\n//statuscode assertion \npm.test(\"Status-code is 200\", function() {\n    pm.expect(pm.response.code).to.equal(200);\n});\n\n//Time response \npm.test(\"Verify the response time is acceptable\", function() {\n    pm.expect(pm.response.responseTime).to.be.below(2000);\n});\n\n//verify response size in bytes\npm.test(\"Verify the response size in bytes\", function() {\n    pm.expect(pm.response.responseSize).to.be.below(1000);\n});\n\n//Check json format data \npm.test(\"Check JSON format data\", function() {\n    pm.response.to.have.jsonBody();\n});\n\n//Check the token is present or not\npm.test(\"Check the token is present or not\", function() {\n    pm.expect(responseBody.token).to.not.be.null;\n});\n\n//assertion for the checking string or not\npm.test(\"Check the token is string or not\", function() {\n    pm.expect(responseBody.token).to.be.a('string');\n});\n\n//assertion for the exist token \npm.test(\"Token exists\", function() {\n    pm.expect(responseBody.token).to.exist;\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\" : \"admin\",\r\n    \"password\" : \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/auth",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "auth"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpdateBooking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//statuscode assertion ",
+              "pm.test(\"Status-code is 200\", function() {",
+              "    pm.expect(pm.response.code).to.equal(200);",
+              "});",
+              " //Time response ",
+              "    pm.test(\"Verify the response time exect or not\",function(){",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "    });",
+              "",
+              "//assertion for value type ",
+              "const JsonData = pm.response.json();",
+              "pm.test(\"Test data type\", function() {",
+              "    pm.expect(JsonData).to.be.an('object');",
+              "    pm.expect(JsonData.firstname).to.be.a('string');",
+              "    pm.expect(JsonData.lastname).to.be.a('string');",
+              "    pm.expect(JsonData.totalprice).to.be.a('number');",
+              "    pm.expect(JsonData.depositpaid).to.be.a('boolean');",
+              "    pm.expect(JsonData.bookingdates.checkin).to.be.a('string');",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{TokenID}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Basic"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"Raj\",\r\n    \"lastname\" : \"  T  \",\r\n    \"totalprice\" : 111,\r\n    \"depositpaid\" : true,\r\n    \"bookingdates\" : {\r\n        \"checkin\" : \"2018-01-01\",\r\n        \"checkout\" : \"2019-01-01\"\r\n    },\r\n    \"additionalneeds\" : \"Breakfast\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking/{{bookingID}}",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "{{bookingID}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//statuscode assertion \r",
+              "pm.test(\"Status-code si 201 \",function(){\r",
+              "    pm.expect(pm.response.code).to.be.oneOf ([201,202]);\r",
+              "    });\r",
+              "     //Time response \r",
+              "    pm.test(\"Verify the response time exect or not\",function(){\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+              "    });"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token={{TokenID}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Basic"
+          }
+        ],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking/{{bookingID}}",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "{{bookingID}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
