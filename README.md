@@ -45,8 +45,7 @@ Add screenshots of your API testing activities here.
 
 ### Postman API Collection
 
-<!-- ![API Collection](Screenshots/API_Collection.png) -->https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/fca08597c3770c2a22f941077d18d718263f94c7/API%20Collection/BookingID.png
-
+![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/fca08597c3770c2a22f941077d18d718263f94c7/API%20Collection/BookingID.png)
 ### Collection Runner Test Results
 
 <!-- ![Runner Results](Screenshots/Runner_Results.png) -->
