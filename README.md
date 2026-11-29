@@ -51,13 +51,26 @@ Add screenshots of your API testing activities here.
 ![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/24f08da983fbe2be9124a581e7d0db8f12ff4be7/API%20AutoMation%20with%20Runner%20Test/Screenshot%202026-11-22%20193147.png)
 ![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/24f08da983fbe2be9124a581e7d0db8f12ff4be7/API%20AutoMation%20with%20Runner%20Test/Screenshot%202026-11-22%20193228.png)
 ![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/24f08da983fbe2be9124a581e7d0db8f12ff4be7/API%20AutoMation%20with%20Runner%20Test/Screenshot%202026-11-22%20193258.png)
-### Collection Runner Test Results
+### Environment 
 
-<!-- ![Runner Results](Screenshots/Runner_Results.png) -->
+![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/b5fe142042df598594de62b29130b3f68837846a/Environment/BookingEnvironment.png)
+
+
+# API Automation With Runner 
+
+![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/b5fe142042df598594de62b29130b3f68837846a/API%20AutoMation%20with%20Runner%20Test/BookingID.png)
+![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/b5fe142042df598594de62b29130b3f68837846a/API%20AutoMation%20with%20Runner%20Test/Screenshot%202026-11-22%20193054.png)
+![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/b5fe142042df598594de62b29130b3f68837846a/API%20AutoMation%20with%20Runner%20Test/Screenshot%202026-11-22%20193113.png)
+![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/b5fe142042df598594de62b29130b3f68837846a/API%20AutoMation%20with%20Runner%20Test/Screenshot%202026-11-22%20193147.png)
+![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/b5fe142042df598594de62b29130b3f68837846a/API%20AutoMation%20with%20Runner%20Test/Screenshot%202026-11-22%20193228.png)
+![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/b5fe142042df598594de62b29130b3f68837846a/API%20AutoMation%20with%20Runner%20Test/Screenshot%202026-11-22%20193258.png)
+
 
 ### Newman HTML Report
 
-<!-- ![HTML Report](Screenshots/HTML_Report.png) -->
+![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/b5fe142042df598594de62b29130b3f68837846a/newman/Screenshot%202026-11-23%20140537.png)
+![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/b5fe142042df598594de62b29130b3f68837846a/newman/Screenshot%202026-11-23%20140551.png)
+![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/e99affb9ae2b044dc106364ec48eba2be496461a/HTML%20REPORT.png)
 
 ## API Reference
 
@@ -85,18 +98,7 @@ https://restful-booker.herokuapp.com
 
 **Create Token**
 
-- Method: POST
-- Endpoint: `/auth`
-- Content-Type: `application/json`
-
-Request Body:
-
-```json
-{
-  "username": "admin",
-  "password": "password123"
-}
-```
+![image alt](https://github.com/muhaiminur-rahman-raj/Restful-Booker-API-Testing-Automation-Testing/blob/b5fe142042df598594de62b29130b3f68837846a/API%20Collection/CreateToken.png)
 
 ### Booking Request Example
 
